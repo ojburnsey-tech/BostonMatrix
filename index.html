@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Boston Matrix">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Boston Matrix</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #6e6e73;
+  --line: rgba(60, 60, 67, 0.18);
+  --accent: #0a66d8;
+  --quote: #e9f1fc;
+  --bar: rgba(242, 242, 247, 0.86);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --muted: #98989f;
+    --line: rgba(84, 84, 88, 0.6);
+    --accent: #4c9bff;
+    --quote: #12233a;
+    --bar: rgba(0, 0, 0, 0.82);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+.home {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 28px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 32px) calc(env(safe-area-inset-left) + 20px);
+}
+.home h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.home .lead {
+  margin: 6px 0 26px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.cases {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.case {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 16px 18px;
+  background: var(--card);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.case:active { transform: scale(0.98); opacity: 0.85; }
+.case-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.case-name { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.case-sub { font-size: 14px; color: var(--muted); }
+.chev { width: 9px; height: 15px; color: var(--muted); opacity: 0.7; display: flex; }
+.chev svg, .back svg { width: 100%; height: 100%; }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: calc(env(safe-area-inset-top) + 48px);
+  padding: env(safe-area-inset-top) calc(env(safe-area-inset-right) + 12px) 0 calc(env(safe-area-inset-left) + 8px);
+  background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--line);
+}
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 17px;
+}
+.back svg { width: 11px; height: 19px; }
+.bar-title {
+  font-weight: 600;
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 52vw;
+}
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 48px) calc(env(safe-area-inset-left) + 20px);
+}
+.page h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.page .meta { margin: 4px 0 18px; color: var(--muted); font-size: 15px; }
+blockquote {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  background: var(--quote);
+  border-radius: 12px;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.marks { font-style: normal; font-weight: 600; white-space: nowrap; }
+.page p { margin: 0 0 16px; }
+</style>
+</head>
+<body>
+  <main class="home" id="home">
+    <h1>Boston Matrix</h1>
+    <p class="lead">CCEA Business Studies model answers</p>
+    <nav class="cases">
+      <a class="case" href="#reachit">
+        <span class="case-text">
+          <span class="case-name">Reachit Ltd</span>
+          <span class="case-sub">2015 · Question 4 · 15 marks</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="case" href="#usnax">
+        <span class="case-text">
+          <span class="case-name">U-Snax Ltd</span>
+          <span class="case-sub">2018 · Question 3 · 15 marks</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="case" href="#botanic">
+        <span class="case-text">
+          <span class="case-name">Botanic Inns Ltd</span>
+          <span class="case-sub">2012 · Question 5 · 20 marks</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </nav>
+  </main>
+    <article class="answer" id="view-reachit" hidden>
+      <header class="bar">
+        <a class="back" href="#"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M9 1L1 9l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cases</span></a>
+        <span class="bar-title">Reachit Ltd</span>
+      </header>
+      <div class="page">
+        <h2>Reachit Ltd</h2>
+        <p class="meta">2015 · Question 4 · 15 marks</p>
+        <blockquote>Evaluate the usefulness of the Boston Matrix as a decision making tool within an organisation such as Reachit Ltd. <span class="marks">[15]</span></blockquote>
+        <p>The Boston Matrix is a product portfolio analysis tool. It places each product on a grid by its market share and the growth rate of its market. This gives four categories: Stars (high share, high growth), Cash Cows (high share, low growth), Problem Children (low share, high growth) and Dogs (low share, low growth).</p>
+        <p>One advantage is that the matrix helps Reachit decide whether to invest in a new product. Helen Bolt has placed the new Flexi 2.4m stepladder as a Problem Child. Its innovative design suits the growing indoor decorating market, but its market share is still low. Because the Flexi 2.4m is in a high-growth market, this leads managers to see that heavy investment could push it into the Star quadrant. Therefore the matrix gives Helen a clear reason to invest in production and marketing before competitors catch up.</p>
+        <p>However, the matrix shows where a product is now, not where it will go, and many Problem Children become Dogs. Because Reachit's gearing has risen from 37% to 51% and its current ratio has fallen from 1.9:1 to 1.4:1, this leads to real risk if £600,000 goes on the Energo 100 for a product that fails. Therefore the matrix alone should not justify the investment.</p>
+        <p>A second advantage is that the matrix shows whether Reachit has enough Cash Cows to fund its Problem Children. Reachit is long established and sells a range of aluminium ladders to construction firms and DIY stores, so its older models are likely Cash Cows. Because Cash Cows have high share in slow-growing markets, they need little marketing spend. This leads to surplus cash that can be moved to the Flexi 2.4m. Therefore Reachit could fund growth from its own cash instead of borrowing more, which matters when gearing is already 51%.</p>
+        <p>However, these products depend on the construction industry, and Reachit barely survived the recent recession. Because construction demand is volatile, this leads to Cash Cow sales that could suddenly fall. Therefore the cash flow the matrix predicts may not be reliable.</p>
+        <p>On the other hand, a disadvantage is that the matrix ignores qualitative factors, as it only uses two quantitative measures: market share and market growth. It ignores the considerable staff training Paul Smyth says the new machine needs, and the tension on the Board. Because these factors are left out, this leads managers to treat the Flexi 2.4m as a simple numbers decision. Therefore Reachit's 64 workers could be demotivated by the new technology, and output could fall instead of rise.</p>
+        <p>However, the Board is not using the matrix alone. Paul has carried out an investment appraisal and Gavin has produced accounting ratios. Because the matrix is combined with these tools, this leads to a more balanced decision. Therefore this weakness is reduced.</p>
+        <p>Overall, the Boston Matrix is useful to Reachit Ltd, but only as a starting point for decisions. Its main value is showing that the Flexi 2.4m needs investment to grow, and that older ladders could fund it. However, this depends on how accurately Helen placed the products, as the Flexi 2.4m was recently introduced and has little sales data. It also depends on construction demand continuing to recover.</p>
+        <p>The most important factor is whether Reachit can fund a Problem Child without weakening its liquidity further. The matrix should therefore be used with investment appraisal. For example, the cheaper Dynamo ZX, with a 3-year payback, would lower the risk of backing the Flexi 2.4m.</p>
+      </div>
+    </article>
+    <article class="answer" id="view-usnax" hidden>
+      <header class="bar">
+        <a class="back" href="#"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M9 1L1 9l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cases</span></a>
+        <span class="bar-title">U-Snax Ltd</span>
+      </header>
+      <div class="page">
+        <h2>U-Snax Ltd</h2>
+        <p class="meta">2018 · Question 3 · 15 marks</p>
+        <blockquote>Discuss the usefulness of the Boston Matrix as a decision-making tool for U-Snax Ltd. <span class="marks">[15]</span></blockquote>
+        <p>The Boston Matrix is a product portfolio analysis tool. It places each product by its market share and its market growth rate. This gives four categories: Stars (high share, high growth), Cash Cows (high share, low growth), Problem Children (low share, high growth) and Dogs (low share, low growth).</p>
+        <p>One benefit is that the matrix shows whether the product mix is balanced, so managers can decide to build, hold or drop each product. Sam Bakker's matrix places 8 products, two in each quadrant. Personalised Cupcakes and Soda Farls are Stars, while Falafel and Turkey Noodle Salad are Dogs. Because every product is placed, this leads Sam to see which products earn money now and which might earn it in future. Therefore U-Snax can decide which Dogs to drop and which products to back, supporting its target of 5% sales growth a year.</p>
+        <p>However, the matrix treats each product on its own and ignores links between them. Falafel is a Dog, but it is part of the healthy eating range U-Snax promises customers. Because dropping it would weaken that promise, this leads to a risk of failing to meet customer expectations, which goes against the mission statement. Therefore a Dog is not always worth dropping.</p>
+        <p>A second benefit is that the matrix shows the cash flow of each product, as Cash Cows produce surplus cash that can fund Problem Children. Doughnuts and Sausage Rolls are Cash Cows, and Gluten Free Bread is a large Problem Child. U-Snax's current ratio has fallen to 0.75:1 and its gearing has risen to 70% after borrowing £2.1m. Because Cash Cows have high share in slow-growing markets, they need little marketing. This leads to surplus cash that can fund Gluten Free Bread. Therefore U-Snax can try to turn Gluten Free Bread into a Star without borrowing even more.</p>
+        <p>However, this cash flow is only a prediction. Doughnuts are a high-fat product, while U-Snax is moving towards health-conscious customers. Because tastes are shifting towards healthy eating, this leads to a risk that doughnut sales fall. Therefore the Cash Cow may not produce the cash the matrix suggests.</p>
+        <p>On the other hand, a drawback is that products are hard to place accurately, as placing a product needs accurate market share and market growth data. Turkey Noodle Salad is a proposed new product line, yet Sam has already placed it as a Dog. Because a new product has no sales history, this leads to its position being a guess. Therefore U-Snax could drop a product that might have grown, or put money into the wrong one.</p>
+        <p>However, the matrix is simple to build, with only four quadrants. Because it is quick to redraw, this leads Sam to update it as real sales data arrive. Therefore early mistakes can be corrected.</p>
+        <p>Overall, the Boston Matrix is useful to U-Snax Ltd, but decisions based on it should be made with caution. Its biggest use is showing where cash should come from and go to, with Doughnuts and Sausage Rolls funding Gluten Free Bread. However, this depends on how accurately Sam placed each product, especially new lines like Turkey Noodle Salad. It also depends on whether the healthy-eating trend cuts doughnut sales.</p>
+        <p>The most important factor is liquidity. With a current ratio of 0.75:1, U-Snax cannot afford to waste cash, so the matrix is valuable for directing it. However, it should be used alongside qualitative factors such as the healthy-eating promise in the mission statement.</p>
+      </div>
+    </article>
+    <article class="answer" id="view-botanic" hidden>
+      <header class="bar">
+        <a class="back" href="#"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M9 1L1 9l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cases</span></a>
+        <span class="bar-title">Botanic Inns Ltd</span>
+      </header>
+      <div class="page">
+        <h2>Botanic Inns Ltd</h2>
+        <p class="meta">2012 · Question 5 · 20 marks</p>
+        <blockquote>Evaluate the usefulness of the Boston Matrix as a decision-making tool for a business such as Botanic Inns Ltd. <span class="marks">[20]</span></blockquote>
+        <p>The Boston Matrix is a product portfolio analysis tool. It places each product on a grid by its market share and its market growth rate. Stars have high share in a fast-growing market and need investment to keep growing. Cash Cows have high share in a slow-growing market and produce surplus cash. Problem Children have low share in a fast-growing market and use up cash. Dogs have low share in a slow-growing market and may be withdrawn. A firm aims for a balanced portfolio, using cash from Cash Cows to turn Problem Children into Stars.</p>
+        <p>One advantage is that the matrix helps a firm with many products keep a balance between the four quadrants. Botanic Inns has 16 outlets to manage, including pubs, bar/restaurants, hotels and off-sales, added since the 1990s. The Botanic Inn is likely to be a Cash Cow, while the King's Head and Bar Apartment are likely Stars. Because each outlet is placed on one grid, this leads managers to see at a glance which outlets earn cash and which need support. Therefore they can make decisions for each outlet rather than treating all 16 the same, and act quickly where remedial action is needed.</p>
+        <p>However, the matrix treats each outlet as separate and ignores links between them. The outlets share the Botanic Inns name, so customers' experience in one affects the others. Because closing a "Dog" outlet could hurt the brand's reputation, this leads to lower trade in nearby outlets. Therefore the matrix does not show the full effect of a decision.</p>
+        <p>A second advantage is that the matrix indicates the likely cash flow of each product and helps a firm decide when to launch a new one. Botanic Inns would have used cash from the Botanic Inn and its Stars to open Horatio Todd's, its newest bar/restaurant. Because Cash Cows produce more cash than they need, this leads to money being available for new outlets without heavy borrowing. Therefore the matrix helps managers judge when the business can afford its next opening, and which outlet should fund it.</p>
+        <p>However, the hospitality market is very volatile, and spending on eating and drinking out falls quickly when consumers have less money. Because the matrix assumes Cash Cows keep producing cash, this leads to risky decisions if the Botanic Inn's trade suddenly drops. Therefore predicted cash flows should be treated with caution.</p>
+        <p>On the other hand, a drawback is that outlets are hard to place, and managers' opinions can affect where they go. Horatio Todd's is new, so it is classed as a Problem Child, yet it has already won an award, which suggests it could be a Star. Because new outlets have little trading history, this leads to placements based on judgement rather than data. Therefore managers could under-invest in a strong outlet, or keep backing a weak one they favour.</p>
+        <p>However, Botanic Inns has run outlets since the 1990s, so its managers have the experience to place outlets accurately. Because the matrix is a simple visual tool, this leads to quick updates as trading data come in. Therefore placement errors can be spotted and corrected.</p>
+        <p>Overall, the Boston Matrix is a useful decision-making tool for Botanic Inns Ltd, but decisions should be put into action with caution. Its greatest value is making managers examine all 16 outlets together, and showing which outlets can fund new openings like Horatio Todd's. However, this depends on how accurately outlets are placed, especially new ones, and on how stable consumer spending in hospitality stays.</p>
+        <p>The most important factor is that the matrix is a theoretical model that does not guarantee success. It ignores qualitative factors such as brand reputation and awards. So Botanic Inns should use it to focus decisions, then check them against market research and its managers' experience before investing in or closing any outlet.</p>
+      </div>
+    </article>
+<script>
+const ids = ["reachit", "usnax", "botanic"];
+const home = document.getElementById("home");
+function show() {
+  const id = location.hash.slice(1);
+  const valid = ids.includes(id);
+  home.hidden = valid;
+  ids.forEach(x => { document.getElementById("view-" + x).hidden = x !== id; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", show);
+show();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+}
+</script>
+</body>
+</html>
